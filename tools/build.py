@@ -64,7 +64,15 @@ def compile_all(root):
         '-ldflags=-s -w','-o',HUD,'Setup.go',cwd=root/'HUD')
 
 def test(root):
-    run('node','--test',*sorted((root/'Sources').glob('*.test.cjs')),cwd=root)
+    suites=sorted((root/'Sources').glob('*.cjs'))
+    assert len(suites)>=8 and all(p.name.endswith('.test.cjs') for p in suites)
+    report=subprocess.run(['node','--test','--test-reporter=tap',*suites],
+                          cwd=root,stdout=subprocess.PIPE,text=True)
+    print(report.stdout,flush=True)
+    report.check_returncode()
+    import re
+    counts=dict(re.findall(r'^# (tests|pass|skipped|todo) (\d+)$',report.stdout,re.M))
+    assert int(counts['tests'])>=98 and counts['pass']==counts['tests'],counts
     for s in ('Sources/bridge/test.py','Sources/bridge/integration_test.py','HUD/tests/replay.py'):
         run(sys.executable,s,cwd=root)
 

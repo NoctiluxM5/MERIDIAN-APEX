@@ -1,4 +1,4 @@
-// Offline fixtures for ACBridge -> APEX. Run: node --test test.cjs
+// Offline fixtures for ACBridge -> APEX. Run: node --test telemetry.test.cjs
 'use strict';
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
