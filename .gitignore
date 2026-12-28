@@ -1,0 +1,14 @@
+/dist/
+/build/
+node_modules/
+*.exe
+*.dll
+*.zip
+*.log
+*.pyc
+__pycache__/
+.env*
+view.json
+remember.json
+.DS_Store
+.venv/
