@@ -99,8 +99,10 @@ def audit(p,desktop):
             f.seek(offset)
             assert f.read(6)==b'PE\0\0d\x86'
     files=sorted(q for q in p.rglob('*') if q.is_file() and q.name!='SHA256SUMS.txt')
-    assert all(not q.is_symlink() and q.name not in ('view.json','remember.json','.env') and
-               q.suffix not in ('.tmp','.pyc','.log') for q in files)
+    for q in files:
+        assert not q.is_symlink(),q.relative_to(p)
+        assert q.name not in ('view.json','remember.json','.env'),q.relative_to(p)
+        assert q.suffix not in ('.tmp','.pyc','.log'),q.relative_to(p)
     assert len(files)==len({str(q).casefold() for q in files})
     return ''.join(digest(q)+'  '+q.relative_to(p).as_posix()+'\n' for q in files)
 
@@ -151,7 +153,7 @@ def main():
         if os.getenv('APEX_MODULES'):
             shutil.copytree(os.environ['APEX_MODULES'],app/'node_modules')
         else:
-            run('npm','ci','--ignore-scripts','--no-audit','--no-fund',cwd=app)
+            run('npm','ci','--no-bin-links','--ignore-scripts','--no-audit','--no-fund',cwd=app)
         compile_all(desktop)
         shutil.copytree(desktop/'HUD',hud/'HUD')
         shutil.copy('docs/HUD.md',hud/'README.md')
