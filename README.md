@@ -8,14 +8,16 @@
 
 ## Choose your display
 
-| Private preview · P5 R2 | Desktop | Standalone HUD |
+| Windows · 1.0.0 | Desktop | Standalone HUD |
 |---|---|---|
 | Windows x64 dashboard, borderless overlay and paired phones | Included | — |
 | In-game 16:9 HUD | Optional | Included |
 | Requirements | Original AC, CSP optional | AC with CSP Lua Apps |
 | Start here | Extract everything and run **MERIDIAN APEX.exe** | Close AC and run **HUD/Install.cmd** |
 
-Get either artifact from a successful [private build](https://github.com/NoctiluxM5/MERIDIAN-APEX/actions/workflows/build.yml). Extract the inner ZIP too. Both options include the same HUD. Install it once. Keep the runtime folder next to the Desktop launcher.
+**[Download Desktop](https://github.com/NoctiluxM5/MERIDIAN-APEX/releases/download/v1.0.0/MERIDIAN-APEX-Desktop-1.0.0-win-x64.zip)** · **[Download HUD](https://github.com/NoctiluxM5/MERIDIAN-APEX/releases/download/v1.0.0/MERIDIAN-APEX-HUD-1.0.0-win-x64.zip)** · [Release notes and checksums](https://github.com/NoctiluxM5/MERIDIAN-APEX/releases/tag/v1.0.0)
+
+Both options include the same HUD. Install it once. Keep the runtime folder next to the Desktop launcher.
 
 ## From the grid to the garage
 
@@ -39,7 +41,7 @@ Press **M** to pair a browser on the same trusted LAN. Use the QR code or manual
 
 ## Test status
 
-Private, unsigned Windows x64 preview. Simulated tests cover the reader, service detection, dashboards and transitions. Physical phones, Windows game sessions and CSP versions still need hands-on validation. Start in single player. Please include car, track, session, CSP version and expected behaviour in reports. Omit private telemetry and pairing details.
+Unsigned Windows x64 release. Simulated tests cover the reader, service detection, dashboards and transitions. P5 R2 was reported working in a live AC session. Coverage varies by CSP version, car and phone. Start in single player. Please include car, track, session, CSP version and expected behaviour in reports. Omit private telemetry and pairing details.
 
 [Apache-2.0](LICENSE) · [Notices](NOTICE) · [Third-party components](THIRD_PARTY.md) · [Brand](TRADEMARK.md)
 

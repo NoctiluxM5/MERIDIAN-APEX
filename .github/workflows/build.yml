@@ -1,4 +1,4 @@
-name: APEX private builds
+name: APEX · Windows builds
 on:
   push:
     branches: [main]
@@ -9,14 +9,17 @@ concurrency:
   group: apex-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  preview:
-    if: github.event.repository.private == true
+  build:
+    if: github.repository == 'NoctiluxM5/MERIDIAN-APEX'
+    permissions:
+      contents: write
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 24
@@ -27,6 +30,17 @@ jobs:
         run: |
           python -m pip install --only-binary=:all: ziglang==0.13.0 lupa==2.9 go-bin==1.24.11
           echo "$(python -c 'import sysconfig; print(sysconfig.get_path("purelib"))')/go/bin" >> "$GITHUB_PATH"
+      - name: Verify upgrade from stock P5 R2
+        run: |
+          cd HUD
+          go build -trimpath -o "$RUNNER_TEMP/setup" Setup.go
+          root="$RUNNER_TEMP/ac"
+          mkdir -p "$root/apps/lua"
+          touch "$root/acs.exe"
+          cp -r apps/lua/MERIDIAN_APEX "$root/apps/lua/"
+          git show eb281882321c1d19e1712ba0f7320c2bb45e7a8c:HUD/apps/lua/MERIDIAN_APEX/manifest.ini > "$root/apps/lua/MERIDIAN_APEX/manifest.ini"
+          printf '%s\nY\n' "$root" | "$RUNNER_TEMP/setup" install
+          diff -r apps/lua/MERIDIAN_APEX "$root/apps/lua/MERIDIAN_APEX"
       - run: python tools/build.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
@@ -42,3 +56,13 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 7
+      - name: Publish 1.0.0 once after both archives pass
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == 'eb281882321c1d19e1712ba0f7320c2bb45e7a8c'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/$GITHUB_REPOSITORY/commits/main --jq .sha)" = "$GITHUB_SHA"
+          (cd dist && sha256sum -c *.sha256)
+          gh release create v1.0.0 dist/*.zip dist/*.sha256 --target "$GITHUB_SHA" --title 'MERIDIAN APEX 1.0.0 · Just Drive' --notes-file RELEASE.md --latest
+          gh api repos/$GITHUB_REPOSITORY/releases/tags/v1.0.0 --jq '[.id,.published_at,.draft,.prerelease,.assets[].name]'

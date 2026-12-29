@@ -188,7 +188,7 @@ class MobileHost{
     if(!pong){ws.terminate();return}
     pong=false;ws.ping();this.send('beat',++stamp);
    },4000);pulse.unref();
-   this.send('hello',{key:this.session.key,permit:this.permit,remembered:this.remembered,kind:'apex',build:'P5 R2',code});
+   this.send('hello',{key:this.session.key,permit:this.permit,remembered:this.remembered,kind:'apex',build:'1.0.0',code});
    this.change(fresh?'paired':'resumed')
   })
  }

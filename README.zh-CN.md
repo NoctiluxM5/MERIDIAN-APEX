@@ -8,14 +8,16 @@
 
 ## 选择使用方式
 
-| P5 R2 私有测试版 | 桌面完整版 | 独立 HUD 版 |
+| 1.0.0 正式版 | 桌面完整版 | 独立 HUD 版 |
 |---|---|---|
 | Windows x64 主表、置顶副屏、手机扫码 | 支持 | — |
 | 游戏内可缩放 16:9 仪表 | 可选安装 | 随包提供 |
 | 游戏环境 | 初代 AC，CSP 可选 | 支持 Lua Apps 的 CSP |
 | 第一次启动 | 完整解压，双击 **MERIDIAN APEX.exe** | 退出游戏，运行 **HUD/Install.cmd** |
 
-在[私有构建记录](https://github.com/NoctiluxM5/MERIDIAN-APEX/actions/workflows/build.yml)里选择成功的任务，下载对应附件。若解压后还有一层 ZIP，请继续解压。两个版本带有相同的游戏内 HUD，只需安装一次。桌面版须保留启动器旁的 runtime 文件夹。
+**[下载桌面完整版](https://github.com/NoctiluxM5/MERIDIAN-APEX/releases/download/v1.0.0/MERIDIAN-APEX-Desktop-1.0.0-win-x64.zip)** · **[下载独立 HUD](https://github.com/NoctiluxM5/MERIDIAN-APEX/releases/download/v1.0.0/MERIDIAN-APEX-HUD-1.0.0-win-x64.zip)** · [更新说明与校验值](https://github.com/NoctiluxM5/MERIDIAN-APEX/releases/tag/v1.0.0)
+
+两个版本带有相同的游戏内 HUD，只需安装一次。桌面版须保留启动器旁的 runtime 文件夹。
 
 ## 从发车到停车
 
@@ -39,7 +41,7 @@
 
 ## 测试范围
 
-未签名的 Windows x64 内测版。已开展读取器、作业识别、仪表与过渡的模拟测试。Windows 游戏、实体手机和不同 CSP 版本仍待实测。请优先在单人模式验证。[实测记录](实测记录.txt)可用于反馈，勿附原始遥测、地址和配对码。
+未签名的 Windows x64 正式版。已开展读取器、作业识别、仪表与过渡的模拟测试。P5 R2 已收到实机运行正常的反馈，尚未覆盖所有车型、手机与 CSP 组合。请优先在单人模式验证。[实测记录](实测记录.txt)可用于反馈，勿附原始遥测、地址和配对码。
 
 [Apache-2.0](LICENSE) · [版权说明](NOTICE) · [第三方组件](THIRD_PARTY.md) · [品牌使用](TRADEMARK.md)
 

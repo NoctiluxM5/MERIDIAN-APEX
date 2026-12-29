@@ -1,6 +1,6 @@
-# MERIDIAN APEX P5 R2 · 组件说明
+# MERIDIAN APEX 1.0.0 · 组件说明
 
-桌面完整版与独立 HUD 内测版，面向 Windows x64 上的初代 Assetto Corsa。桌面程序复用 MERIDIAN 1.6.0 系列的便携运行环境、配对、数码字形、标志和字体，已替换入口、数据源与仪表。LICENSE、NOTICE、TRADEMARK.md 保留原项目许可与标识声明。原项目 NOTICE 中提到的其他游戏与传感器组件未装入本测试包。本软件与游戏厂商及 CSP 开发者无隶属关系。
+桌面完整版与独立 HUD 正式版，面向 Windows x64 上的初代 Assetto Corsa。桌面程序复用 MERIDIAN 1.6.0 系列的便携运行环境、配对、数码字形、标志和字体，已替换入口、数据源与仪表。LICENSE、NOTICE、TRADEMARK.md 保留原项目许可与标识声明。原项目 NOTICE 中提到的其他游戏与传感器组件未装入本测试包。本软件与游戏厂商及 CSP 开发者无隶属关系。
 
 - 仅桌面版包含 Electron 45.8.2 与 Chromium 的许可在 runtime/LICENSE 和 runtime/LICENSES.chromium.html。
 - Barlow、Barlow Condensed、Inter、Manrope 的许可在 runtime/resources/app/licenses。

@@ -304,7 +304,7 @@ function windowMenu(w){
 function menuItems(w){
  const other=w===hud?desk:hud;
  return [
-  {label:'MERIDIAN  /  APEX     P5 R2'+(alive(w)&&w===hud?'   ·   副屏':''),enabled:false},
+  {label:'MERIDIAN  /  APEX     1.0.0'+(alive(w)&&w===hud?'   ·   副屏':''),enabled:false},
   {label:'显示主仪表',click:desktop},
   ...windowMenu(w),
   {type:'separator'},
@@ -368,7 +368,7 @@ else{
  app.on('before-quit',()=>{closing=true;clearTimeout(respawn);clearTimeout(peakTimer);clearInterval(stopper);bridge?.kill();globalShortcut.unregisterAll();host.stop();tray?.destroy()});
  app.on('window-all-closed',()=>{if(!host.active&&!closing)app.quit()});
  app.whenReady().then(()=>{
-  Menu.setApplicationMenu(null);tray=new Tray(icon);tray.setToolTip(name+'   ·   P5 R2');tray.on('double-click',desktop);
+  Menu.setApplicationMenu(null);tray=new Tray(icon);tray.setToolTip(name+'   ·   1.0.0');tray.on('double-click',desktop);
 
   readyHud=globalShortcut.register('Control+Alt+F9',()=>{
    const locked=windows().filter(w=>w.clickThrough);

@@ -158,6 +158,29 @@ func matches(dir string, legacy fingerprint) bool {
 }
 
 func recognizedHUD(dir string) fingerprint {
+	// P5 R2 has the same Lua and artwork as 1.0.0. Only the manifest changed.
+	r2 := fingerprint{}
+	entries, err := files.ReadDir(app)
+	if err == nil && len(entries) == 8 {
+		for _, entry := range entries {
+			name := entry.Name()
+			data, err := files.ReadFile(app + "/" + name)
+			if err != nil {
+				return nil
+			}
+			item := r2[name]
+			item.size = int64(len(data))
+			item.hash = fmt.Sprintf("%x", sha256.Sum256(data))
+			if name == "manifest.ini" {
+				item.size = 427
+				item.hash = "b4ed097674b7f7f2df223ca89f6ef9e90b97f09834c048f466bd83c7a3a83212"
+			}
+			r2[name] = item
+		}
+		if matches(dir, r2) {
+			return r2
+		}
+	}
 	if matches(dir, p5) {
 		return p5
 	}
@@ -226,7 +249,7 @@ func apply(root string, install bool) error {
 		_, lookup := os.Lstat(dst)
 		upgrade := !os.IsNotExist(lookup)
 		if upgrade && recognizedHUD(dst) == nil {
-			return errors.New("目标已存在，且不是未改动的 P1、P2、P3、P3.1、P4 或 P5。未覆盖。重装请先备份移走原目录。")
+			return errors.New("目标已存在，且不是未改动的 P1、P2、P3、P3.1、P4、P5 或 P5 R2。未覆盖。重装请先备份移走原目录。")
 		}
 		parent := filepath.Dir(dst)
 		if err = os.MkdirAll(parent, 0755); err != nil {
@@ -302,7 +325,7 @@ func run() error {
 	if !install {
 		action = "卸载"
 	}
-	fmt.Println("MERIDIAN  /  APEX  P5 R2     •     CSP HUD")
+	fmt.Println("MERIDIAN  /  APEX  1.0.0     •     CSP HUD")
 	fmt.Println("\n请先退出游戏。只会" + action + "游戏内 HUD 和本机进站状态传输组件。车辆文件、游戏设置与其他应用均保持原样。")
 	if install {
 		fmt.Println("HUD 窗口隐藏后，Lua 脚本仍会按帧把本车进站状态写入本机共享内存，供桌面程序读取。")
@@ -329,8 +352,8 @@ func run() error {
 		return err
 	}
 	if install && recognizedHUD(target) != nil {
-		action = "升级到 P5 R2"
-		fmt.Println("发现未改动的 P1 / P2 / P3 / P3.1 / P4 / P5。确认后会替换该旧版 HUD。")
+		action = "升级到 1.0.0"
+		fmt.Println("发现未改动的 P1 / P2 / P3 / P3.1 / P4 / P5 / P5 R2。确认后会替换该旧版 HUD。")
 	}
 	fmt.Println("\n"+action+"位置：", target)
 	if !strings.EqualFold(prompt("输入 Y 确认"+action+"，或直接回车取消 > "), "Y") {

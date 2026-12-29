@@ -1,4 +1,4 @@
-"""Build private Windows x64 previews on Linux. Never publish a release."""
+"""Build Windows x64 archives on Linux. Never publish a release."""
 import hashlib, os, shutil, subprocess, sys, zipfile, json, tempfile, struct
 from pathlib import Path
 from importlib.util import find_spec
@@ -83,7 +83,7 @@ def audit(p,desktop):
     assert len(list(payload.iterdir()))==8
     for q in payload.iterdir():
         assert q.read_bytes() in embedded,q.name
-    assert '0.1.0-preview.5.2' in (payload/'manifest.ini').read_text()
+    assert '1.0.0' in (payload/'manifest.ini').read_text()
     assert not (p/'runtime').exists() if not desktop else (p/APP/'main.cjs').is_file()
     expected=[hud/HUD]
     if desktop:
@@ -131,8 +131,8 @@ def main():
     WORK.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=WORK) as d:
         tmp=Path(d)
-        desktop=tmp/'MERIDIAN-APEX-Desktop-P5-R2-win-x64'
-        hud=tmp/'MERIDIAN-APEX-HUD-P5-R2-win-x64'
+        desktop=tmp/'MERIDIAN-APEX-Desktop-1.0.0-win-x64'
+        hud=tmp/'MERIDIAN-APEX-HUD-1.0.0-win-x64'
         for p in (desktop,hud):
             p.mkdir()
             for name in ('LICENSE','NOTICE','TRADEMARK.md','THIRD_PARTY.md'):

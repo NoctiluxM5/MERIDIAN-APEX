@@ -313,7 +313,7 @@
  document.addEventListener('click',e=>{
   if(!ready||!$('link').classList.contains('ready')||e.target.tagName!=='CANVAS')return;
   const stats=window.__monitorStats;
-  $('build-info').textContent=['APEX P5 R2',stats?.mode?.toUpperCase(),{direct:'CSP',legacy:'CSP TYRES',ac:'AC'}[stats?.pitLink],stats?.reduced?'REDUCED':stats?.fps!=null?stats.fps+' FPS':''].filter(Boolean).join(' · ');
+  $('build-info').textContent=['APEX 1.0.0',stats?.mode?.toUpperCase(),{direct:'CSP',legacy:'CSP TYRES',ac:'AC'}[stats?.pitLink],stats?.reduced?'REDUCED':stats?.fps!=null?stats.fps+' FPS':''].filter(Boolean).join(' · ');
   orient();$('tip').hidden=true;showRetry(false);$('actions').hidden=false;
   $('fullscreen').textContent=document.fullscreenElement||document.webkitFullscreenElement?t('Exit full screen','退出全屏'):t('Full screen','全屏');
   keepPanel()
