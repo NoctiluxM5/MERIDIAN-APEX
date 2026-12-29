@@ -35,10 +35,9 @@ jobs:
           cd HUD
           go build -trimpath -o "$RUNNER_TEMP/setup" Setup.go
           root="$RUNNER_TEMP/ac"
-          mkdir -p "$root/apps/lua"
+          mkdir -p "$root/apps/lua" "$root/extension/config"
           touch "$root/acs.exe"
-          cp -r apps/lua/MERIDIAN_APEX "$root/apps/lua/"
-          git show eb281882321c1d19e1712ba0f7320c2bb45e7a8c:HUD/apps/lua/MERIDIAN_APEX/manifest.ini > "$root/apps/lua/MERIDIAN_APEX/manifest.ini"
+          git archive eb281882321c1d19e1712ba0f7320c2bb45e7a8c apps/lua/MERIDIAN_APEX | tar -x -C "$root"
           printf '%s\nY\n' "$root" | "$RUNNER_TEMP/setup" install
           diff -r apps/lua/MERIDIAN_APEX "$root/apps/lua/MERIDIAN_APEX"
       - run: python tools/build.py
@@ -57,7 +56,7 @@ jobs:
           compression-level: 0
           retention-days: 7
       - name: Publish 1.0.0 once after both archives pass
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == 'eb281882321c1d19e1712ba0f7320c2bb45e7a8c'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '88d21b7972198564e5673abaa6c2c2f37f10e3ca'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
