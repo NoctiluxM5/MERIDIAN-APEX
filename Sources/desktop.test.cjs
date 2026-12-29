@@ -41,7 +41,7 @@ const wait=dt=>new Promise(r=>setTimeout(r,dt));
  await wait(45);
  const desk=windows[0],act=(w,k,v)=>e.emit('apex-action',{sender:w.webContents},k,v);
  const cmd=(label,items=menu)=>items.find(i=>i.label?.includes(label));
- assert(cmd('P5'));
+ assert(cmd(require(path.join(wd,'package.json')).version));
  assert.equal(desk.box.width,640);
  assert(desk.top&&desk.isVisible());
  assert.equal(desk.aspect,16/9);
